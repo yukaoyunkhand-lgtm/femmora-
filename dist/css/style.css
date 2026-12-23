@@ -20,7 +20,7 @@
 .sparkle{position:absolute;width:4px;height:4px;border-radius:50%;pointer-events:none;animation:sparkleFloat 3s ease-in-out infinite}
 @keyframes sparkleFloat{0%{transform:translateY(0) scale(0);opacity:0}20%{transform:translateY(-10px) scale(1);opacity:1}80%{transform:translateY(-40px) scale(.6);opacity:.5}100%{transform:translateY(-60px) scale(0);opacity:0}}
 /* ---- Шинэ жилийн баннер ---- */
-.ny-banner{position:relative;background:linear-gradient(135deg,#4a0e0e 0%,#7b1a1a 30%,#a52222 60%,#8b1a1a 100%);color:#f0e6d3;text-align:center;padding:1.6rem 1.5rem 1.4rem;overflow:hidden;border-bottom:2px solid rgba(232,193,112,.4)}
+.ny-banner{position:relative;z-index:210;background:linear-gradient(135deg,#4a0e0e 0%,#7b1a1a 30%,#a52222 60%,#8b1a1a 100%);color:#f0e6d3;text-align:center;padding:.7rem 1.5rem .6rem;overflow:hidden;border-bottom:1px solid rgba(232,193,112,.3)}
 .ny-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(232,193,112,.25) 0%,transparent 50%),radial-gradient(ellipse at 70% 50%,rgba(255,215,0,.15) 0%,transparent 50%),radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.08) 0%,transparent 60%)}
 .ny-banner::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(232,193,112,.6) 50%,transparent 100%)}
 .ny-stars{position:absolute;inset:0;overflow:hidden}
@@ -28,26 +28,26 @@
 @keyframes twinkle{0%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.8)}100%{opacity:.4;transform:scale(1)}}
 .ny-content{position:relative;z-index:1}
 .ny-deco{font-size:14px;letter-spacing:8px;display:block;margin-bottom:.3rem;opacity:.7}
-.ny-emoji{font-size:20px;margin:0 .5rem;animation:emojiPulse 2s ease-in-out infinite}
+.ny-emoji{font-size:15px;margin:0 .4rem;animation:emojiPulse 2s ease-in-out infinite}
 @keyframes emojiPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
 .ny-text{font-size:12px;letter-spacing:4px;text-transform:uppercase;font-weight:300;text-shadow:0 1px 8px rgba(0,0,0,.3)}
-.ny-year{display:inline-block;font-weight:700;color:#e8c170;letter-spacing:6px;font-size:20px;margin:.3rem 0;text-shadow:0 0 20px rgba(232,193,112,.5),0 2px 4px rgba(0,0,0,.3);background:linear-gradient(180deg,#f5d78e 0%,#e8c170 40%,#c9a44e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.ny-sub{font-size:9px;letter-spacing:2px;color:rgba(240,230,211,.7);margin-top:.3rem;font-weight:300}
+.ny-year{display:inline-block;font-weight:700;color:#e8c170;letter-spacing:5px;font-size:16px;margin:.15rem 0;text-shadow:0 0 20px rgba(232,193,112,.5),0 2px 4px rgba(0,0,0,.3);background:linear-gradient(180deg,#f5d78e 0%,#e8c170 40%,#c9a44e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ny-sub{font-size:8px;letter-spacing:2px;color:rgba(240,230,211,.7);margin-top:.15rem;font-weight:300}
 /* ---- Шинэ жилийн хүрээ ---- */
 .ny-on .hero{position:relative}
-.ny-garland{position:absolute;top:0;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#e8c170 0,#e8c170 8px,transparent 8px,transparent 16px,#c0392b 16px,#c0392b 24px,transparent 24px,transparent 32px);opacity:.6;z-index:10}
+.ny-garland{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(232,193,112,.5) 20%,rgba(192,57,43,.4) 50%,rgba(232,193,112,.5) 80%,transparent);z-index:10}
 html{scroll-behavior:smooth}
 body{font-family:'Montserrat',sans-serif;background:var(--sp);color:var(--dk);overflow-x:hidden}
 .lb-bar{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:flex-end;padding:.45rem 2.5rem;background:rgba(249,245,238,.97);backdrop-filter:blur(8px);border-bottom:.5px solid var(--g)}
 .sale-on .lb-bar{top:32px}
 .sale-on nav{top:62px}
 .sale-on .hero{padding-top:120px}
-.ny-on .lb-bar{top:72px}
-.ny-on nav{top:102px}
-.ny-on .hero{padding-top:160px}
-.ny-on.sale-on .lb-bar{top:104px}
-.ny-on.sale-on nav{top:134px}
-.ny-on.sale-on .hero{padding-top:192px}
+.ny-on .lb-bar{top:var(--ny-h,80px)}
+.ny-on nav{top:calc(var(--ny-h,80px) + 30px)}
+.ny-on .hero{padding-top:calc(var(--ny-h,80px) + 88px)}
+.ny-on.sale-on .lb-bar{top:calc(var(--ny-h,80px) + 32px)}
+.ny-on.sale-on nav{top:calc(var(--ny-h,80px) + 62px)}
+.ny-on.sale-on .hero{padding-top:calc(var(--ny-h,80px) + 120px)}
 .lb{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:.5px solid var(--sv);background:transparent;cursor:pointer;color:var(--md);font-family:'Montserrat',sans-serif;font-weight:400;transition:all .2s}
 .lb.active{background:var(--dk);color:var(--sp);border-color:var(--dk)}
 .lb:first-child{border-right:none}
@@ -207,9 +207,9 @@ footer{background:var(--dk);padding:4rem 3rem;display:grid;grid-template-columns
 .loc-val a{color:var(--md);text-decoration:none}
 .loc-val a:hover{color:var(--dk)}
 /* ---- Tablet (901–1200px) ---- */
-@media(max-width:1200px){.ny-banner{padding:1.4rem 1.2rem 1.2rem}.ny-year{font-size:18px;letter-spacing:5px}.ny-text{font-size:11px;letter-spacing:3px}.ny-deco{font-size:12px;letter-spacing:6px}}
+@media(max-width:1200px){.ny-banner{padding:.9rem 1.2rem .8rem}.ny-year{font-size:18px;letter-spacing:5px}.ny-text{font-size:11px;letter-spacing:3px}.ny-deco{font-size:12px;letter-spacing:6px}}
 /* ---- Mobile ---- */
-@media(max-width:900px){.ny-banner{padding:1rem .8rem .9rem}.ny-deco{font-size:10px;letter-spacing:4px;margin-bottom:.2rem}.ny-emoji{font-size:16px;margin:0 .3rem}.ny-text{font-size:9px;letter-spacing:2px}.ny-year{font-size:15px;letter-spacing:4px;margin:.2rem 0}.ny-sub{font-size:8px;letter-spacing:1.5px}.ny-garland{height:2px}.ny-on .lb-bar{top:60px}.ny-on nav{top:90px}.ny-on .hero{padding-top:140px}.ny-on.sale-on .lb-bar{top:92px}.ny-on.sale-on nav{top:122px}.ny-on.sale-on .hero{padding-top:172px}.sparkle{animation-duration:2s}}
+@media(max-width:900px){.ny-banner{padding:.8rem .8rem .7rem}.ny-deco{font-size:10px;letter-spacing:4px;margin-bottom:.2rem}.ny-emoji{font-size:16px;margin:0 .3rem}.ny-text{font-size:9px;letter-spacing:2px}.ny-year{font-size:15px;letter-spacing:4px;margin:.2rem 0}.ny-sub{font-size:8px;letter-spacing:1.5px}.ny-garland{height:1px}.sparkle{animation-duration:2s}}
 /* ---- Жижиг утас (≤480px) ---- */
 @media(max-width:480px){.ny-banner{padding:.8rem .6rem .7rem}.ny-deco{font-size:9px;letter-spacing:3px}.ny-emoji{font-size:14px;margin:0 .2rem}.ny-text{font-size:8px;letter-spacing:1.5px}.ny-year{font-size:13px;letter-spacing:3px}.ny-sub{font-size:7px;letter-spacing:1px}}
 @media(max-width:900px){.lb-bar{display:none}.hamburger{display:block}nav .nl{display:none;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(249,245,238,.98);backdrop-filter:blur(12px);z-index:999;padding:80px 2rem 2rem;gap:0;align-items:stretch}nav .nl.open{display:flex}nav .nl li{border-bottom:.5px solid var(--g)}nav .nl a{font-size:13px;letter-spacing:2.5px;display:block;padding:18px 0;color:var(--dk)}nav .nl .mob-lang{border-bottom:none;display:flex!important;gap:12px;padding:18px 0;justify-content:center}nav .nl .mob-lang button{background:none;border:.5px solid var(--g);padding:8px 18px;font-size:10px;letter-spacing:2px;color:var(--md);cursor:pointer;text-transform:uppercase}nav .nl .mob-lang button.active{background:var(--dk);color:var(--w);border-color:var(--dk)}.mob-close{display:block;position:absolute;top:24px;right:24px;background:none;border:none;font-size:26px;color:var(--dk);cursor:pointer}.hero{grid-template-columns:1fr;height:auto}.hi{height:70vw}.ht{padding:3rem 1.5rem}h1{font-size:30px}.about{grid-template-columns:1fr;gap:2rem}.pl2{grid-template-columns:1fr}.sg{grid-template-columns:1fr}.eg{grid-template-columns:1fr 1fr;grid-template-rows:auto}.ec.tall{grid-row:auto}.ig{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}.sec{padding:3.5rem 1.5rem}.price-inner{grid-template-columns:1fr;gap:2rem}.price-divider{display:none}.b2b-sec>div{grid-template-columns:1fr!important;gap:2rem}.reviews-sec{padding:3.5rem 1.5rem}.b2b-sec{padding:3.5rem 1.5rem}.triple-inner{grid-template-columns:1fr!important;gap:3rem}.triple-sec{padding:3.5rem 1.5rem}.triple-imgs{grid-template-columns:1fr 1fr}.loc-grid{grid-template-columns:1fr!important}#locations{padding:3.5rem 1.5rem}#termsGrid{grid-template-columns:1fr!important}#termsGrid>div{border-right:none!important;border-bottom:.5px solid var(--g);padding:2rem 0!important}#termsGrid>div:last-child{border-bottom:none}}

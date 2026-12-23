@@ -614,6 +614,12 @@ function initNewYear(){
   var day=now.getDate();
   if(!((month===12&&day>=15)||(month===1&&day<=15))) return;
   document.body.classList.add('ny-on');
+  var bannerEl=document.getElementById('nyBanner');
+  if(bannerEl){
+    var setNyH=function(){document.documentElement.style.setProperty('--ny-h',bannerEl.offsetHeight+'px');};
+    setNyH();
+    window.addEventListener('resize',setNyH);
+  }
   // Одод (илүү олон)
   var starsEl=document.getElementById('nyStars');
   if(starsEl){
