@@ -15,18 +15,27 @@
 /* ---- Шинэ жилийн цас ---- */
 .snowfall{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;overflow:hidden}
 .snowflake{position:absolute;top:-10px;color:#fff;font-size:14px;opacity:.8;animation:snowDrop linear infinite}
-@keyframes snowDrop{0%{transform:translateX(0) rotate(0deg);opacity:.9}50%{opacity:1}100%{transform:translateX(60px) rotate(360deg);opacity:.3}}
+@keyframes snowDrop{0%{transform:translateX(0) rotate(0deg);opacity:.9}25%{opacity:1}75%{opacity:.7}100%{transform:translateX(80px) rotate(720deg);opacity:0}}
+/* ---- Алтан тоос ---- */
+.sparkle{position:absolute;width:4px;height:4px;border-radius:50%;pointer-events:none;animation:sparkleFloat 3s ease-in-out infinite}
+@keyframes sparkleFloat{0%{transform:translateY(0) scale(0);opacity:0}20%{transform:translateY(-10px) scale(1);opacity:1}80%{transform:translateY(-40px) scale(.6);opacity:.5}100%{transform:translateY(-60px) scale(0);opacity:0}}
 /* ---- Шинэ жилийн баннер ---- */
-.ny-banner{position:relative;background:linear-gradient(135deg,#4a0e0e 0%,#7b1a1a 40%,#a52222 100%);color:#f0e6d3;text-align:center;padding:1.2rem 1.5rem;overflow:hidden}
-.ny-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(232,193,112,.2) 0%,transparent 50%),radial-gradient(circle at 80% 50%,rgba(232,193,112,.15) 0%,transparent 50%)}
+.ny-banner{position:relative;background:linear-gradient(135deg,#4a0e0e 0%,#7b1a1a 30%,#a52222 60%,#8b1a1a 100%);color:#f0e6d3;text-align:center;padding:1.6rem 1.5rem 1.4rem;overflow:hidden;border-bottom:2px solid rgba(232,193,112,.4)}
+.ny-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(232,193,112,.25) 0%,transparent 50%),radial-gradient(ellipse at 70% 50%,rgba(255,215,0,.15) 0%,transparent 50%),radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.08) 0%,transparent 60%)}
+.ny-banner::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(232,193,112,.6) 50%,transparent 100%)}
 .ny-stars{position:absolute;inset:0;overflow:hidden}
-.ny-stars span{position:absolute;width:2px;height:2px;background:#e8c170;border-radius:50%;animation:twinkle 2s ease-in-out infinite alternate}
-@keyframes twinkle{0%{opacity:.3;transform:scale(1)}100%{opacity:1;transform:scale(1.5)}}
+.ny-stars span{position:absolute;width:2px;height:2px;background:#e8c170;border-radius:50%;animation:twinkle 2s ease-in-out infinite alternate;box-shadow:0 0 4px rgba(232,193,112,.6)}
+@keyframes twinkle{0%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.8)}100%{opacity:.4;transform:scale(1)}}
 .ny-content{position:relative;z-index:1}
-.ny-emoji{font-size:18px;margin:0 .4rem}
-.ny-text{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:300}
-.ny-year{font-weight:600;color:#e8c170;letter-spacing:4px;font-size:13px}
-.ny-sub{font-size:9px;letter-spacing:2px;color:rgba(240,230,211,.6);margin-top:.3rem;font-weight:300}
+.ny-deco{font-size:14px;letter-spacing:8px;display:block;margin-bottom:.3rem;opacity:.7}
+.ny-emoji{font-size:20px;margin:0 .5rem;animation:emojiPulse 2s ease-in-out infinite}
+@keyframes emojiPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.ny-text{font-size:12px;letter-spacing:4px;text-transform:uppercase;font-weight:300;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.ny-year{display:inline-block;font-weight:700;color:#e8c170;letter-spacing:6px;font-size:20px;margin:.3rem 0;text-shadow:0 0 20px rgba(232,193,112,.5),0 2px 4px rgba(0,0,0,.3);background:linear-gradient(180deg,#f5d78e 0%,#e8c170 40%,#c9a44e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ny-sub{font-size:9px;letter-spacing:2px;color:rgba(240,230,211,.7);margin-top:.3rem;font-weight:300}
+/* ---- Шинэ жилийн хүрээ ---- */
+.ny-on .hero{position:relative}
+.ny-garland{position:absolute;top:0;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#e8c170 0,#e8c170 8px,transparent 8px,transparent 16px,#c0392b 16px,#c0392b 24px,transparent 24px,transparent 32px);opacity:.6;z-index:10}
 html{scroll-behavior:smooth}
 body{font-family:'Montserrat',sans-serif;background:var(--sp);color:var(--dk);overflow-x:hidden}
 .lb-bar{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:flex-end;padding:.45rem 2.5rem;background:rgba(249,245,238,.97);backdrop-filter:blur(8px);border-bottom:.5px solid var(--g)}
