@@ -607,12 +607,52 @@ function esc(s){
 }
 
 // ---- Эхлүүлэх ----
+// ---- Шинэ жилийн чимэглэл ----
+function initNewYear(){
+  var now=new Date();
+  var month=now.getMonth()+1;
+  var day=now.getDate();
+  // 12-р сарын 15 — 1-р сарын 15 хооронд идэвхтэй
+  if(!((month===12&&day>=15)||(month===1&&day<=15))) return;
+  document.body.classList.add('ny-on');
+  // Одод
+  var starsEl=document.getElementById('nyStars');
+  if(starsEl){
+    for(var i=0;i<12;i++){
+      var s=document.createElement('span');
+      s.style.left=Math.random()*100+'%';
+      s.style.top=Math.random()*100+'%';
+      s.style.animationDelay=Math.random()*3+'s';
+      starsEl.appendChild(s);
+    }
+  }
+  // Цас
+  var sf=document.getElementById('snowfall');
+  if(!sf) return;
+  var flakes=['❄','❅','❆','✦','✧','·'];
+  function addFlake(){
+    var el=document.createElement('span');
+    el.className='snowflake';
+    el.textContent=flakes[Math.floor(Math.random()*flakes.length)];
+    el.style.left=Math.random()*100+'%';
+    el.style.fontSize=(8+Math.random()*14)+'px';
+    el.style.opacity=0.3+Math.random()*0.6;
+    var dur=5+Math.random()*8;
+    el.style.animationDuration=dur+'s';
+    sf.appendChild(el);
+    setTimeout(function(){el.remove();},dur*1000);
+  }
+  for(var j=0;j<15;j++) setTimeout(function(){addFlake();},j*300);
+  setInterval(addFlake,600);
+}
+
 document.addEventListener('DOMContentLoaded',function(){
   setRating(5);
   setLang('mn');
   loadReviews();
   _setupLeadCapture();
   initSale();
+  initNewYear();
 });
 
 // ---- Lead capture: маягтад имэйл бичингүүт хадгална ----

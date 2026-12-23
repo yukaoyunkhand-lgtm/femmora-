@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20260912a">
+<link rel="stylesheet" href="css/style.css?v=20261223a">
 
 <script type="application/ld+json">
 {
@@ -121,6 +121,20 @@
   <img src="images/sale-popup.jpg" alt="Femmora 15% хямдрал — 8-р сарын дуустал">
   <button class="splash-close" onclick="closeSplash()" aria-label="Хаах">✕</button>
 </div>
+
+<!-- ❄ Шинэ жилийн баннер -->
+<div class="ny-banner" id="nyBanner">
+  <div class="ny-stars" id="nyStars"></div>
+  <div class="ny-content">
+    <span class="ny-emoji">✨</span>
+    <span class="ny-text t" data-mn="Шинэ жилийн мэнд хүргэе" data-ko="새해 복 많이 받으세요" data-en="Happy New Year" data-ja="明けましておめでとうございます" data-ru="С Новым Годом" data-kk="Жаңа жылыңызбен">Шинэ жилийн мэнд хүргэе</span>
+    <span class="ny-emoji">✨</span>
+    <br>
+    <span class="ny-year">2027</span>
+    <div class="ny-sub t" data-mn="Femmora Beauty гоо сайхны ертөнцөд тавтай морил" data-ko="Femmora Beauty의 아름다운 세계에 오신 것을 환영합니다" data-en="Welcome to the world of Femmora Beauty" data-ja="Femmora Beautyの美の世界へようこそ" data-ru="Добро пожаловать в мир красоты Femmora" data-kk="Femmora Beauty сұлулық әлеміне қош келдіңіз">Femmora Beauty гоо сайхны ертөнцөд тавтай морил</div>
+  </div>
+</div>
+<div class="snowfall" id="snowfall"></div>
 
 <div class="lb-bar">
   <button class="lb active" id="bn" onclick="setLang('mn')">MN</button>
@@ -1011,7 +1025,7 @@ nav{position:relative}
 .success-title{font-size:16px;font-weight:500;color:#2a2420;letter-spacing:.3px}
 </style>
 
-<script src="js/main.js?v=20260912a"></script>
+<script src="js/main.js?v=20261223a"></script>
 
 <!-- Firebase Auth + Analytics -->
 <script type="module">

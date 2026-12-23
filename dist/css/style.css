@@ -12,12 +12,33 @@
 .sale-splash img{max-width:min(520px,90vw);max-height:90vh;object-fit:contain;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.4)}
 .sale-splash .splash-close{position:absolute;top:1.5rem;right:1.5rem;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.9);color:#2a2420;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
 .sale-splash .splash-close:hover{transform:scale(1.1)}
+/* ---- Шинэ жилийн цас ---- */
+.snowfall{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;overflow:hidden}
+.snowflake{position:absolute;top:-10px;color:#fff;font-size:14px;opacity:.8;animation:snowDrop linear infinite}
+@keyframes snowDrop{0%{transform:translateX(0) rotate(0deg);opacity:.9}50%{opacity:1}100%{transform:translateX(60px) rotate(360deg);opacity:.3}}
+/* ---- Шинэ жилийн баннер ---- */
+.ny-banner{position:relative;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);color:#f0e6d3;text-align:center;padding:1.2rem 1.5rem;overflow:hidden}
+.ny-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(232,193,112,.15) 0%,transparent 50%),radial-gradient(circle at 80% 50%,rgba(232,193,112,.1) 0%,transparent 50%)}
+.ny-stars{position:absolute;inset:0;overflow:hidden}
+.ny-stars span{position:absolute;width:2px;height:2px;background:#e8c170;border-radius:50%;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.3;transform:scale(1)}100%{opacity:1;transform:scale(1.5)}}
+.ny-content{position:relative;z-index:1}
+.ny-emoji{font-size:18px;margin:0 .4rem}
+.ny-text{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:300}
+.ny-year{font-weight:600;color:#e8c170;letter-spacing:4px;font-size:13px}
+.ny-sub{font-size:9px;letter-spacing:2px;color:rgba(240,230,211,.6);margin-top:.3rem;font-weight:300}
 html{scroll-behavior:smooth}
 body{font-family:'Montserrat',sans-serif;background:var(--sp);color:var(--dk);overflow-x:hidden}
 .lb-bar{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:flex-end;padding:.45rem 2.5rem;background:rgba(249,245,238,.97);backdrop-filter:blur(8px);border-bottom:.5px solid var(--g)}
 .sale-on .lb-bar{top:32px}
 .sale-on nav{top:62px}
 .sale-on .hero{padding-top:120px}
+.ny-on .lb-bar{top:72px}
+.ny-on nav{top:102px}
+.ny-on .hero{padding-top:160px}
+.ny-on.sale-on .lb-bar{top:104px}
+.ny-on.sale-on nav{top:134px}
+.ny-on.sale-on .hero{padding-top:192px}
 .lb{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:.5px solid var(--sv);background:transparent;cursor:pointer;color:var(--md);font-family:'Montserrat',sans-serif;font-weight:400;transition:all .2s}
 .lb.active{background:var(--dk);color:var(--sp);border-color:var(--dk)}
 .lb:first-child{border-right:none}
