@@ -17,8 +17,8 @@
 .snowflake{position:absolute;top:-10px;color:#fff;font-size:14px;opacity:.8;animation:snowDrop linear infinite}
 @keyframes snowDrop{0%{transform:translateX(0) rotate(0deg);opacity:.9}50%{opacity:1}100%{transform:translateX(60px) rotate(360deg);opacity:.3}}
 /* ---- Шинэ жилийн баннер ---- */
-.ny-banner{position:relative;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);color:#f0e6d3;text-align:center;padding:1.2rem 1.5rem;overflow:hidden}
-.ny-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(232,193,112,.15) 0%,transparent 50%),radial-gradient(circle at 80% 50%,rgba(232,193,112,.1) 0%,transparent 50%)}
+.ny-banner{position:relative;background:linear-gradient(135deg,#4a0e0e 0%,#7b1a1a 40%,#a52222 100%);color:#f0e6d3;text-align:center;padding:1.2rem 1.5rem;overflow:hidden}
+.ny-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(232,193,112,.2) 0%,transparent 50%),radial-gradient(circle at 80% 50%,rgba(232,193,112,.15) 0%,transparent 50%)}
 .ny-stars{position:absolute;inset:0;overflow:hidden}
 .ny-stars span{position:absolute;width:2px;height:2px;background:#e8c170;border-radius:50%;animation:twinkle 2s ease-in-out infinite alternate}
 @keyframes twinkle{0%{opacity:.3;transform:scale(1)}100%{opacity:1;transform:scale(1.5)}}
