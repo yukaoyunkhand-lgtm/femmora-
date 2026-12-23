@@ -616,9 +616,20 @@ function initNewYear(){
   document.body.classList.add('ny-on');
   var bannerEl=document.getElementById('nyBanner');
   if(bannerEl){
-    var setNyH=function(){document.documentElement.style.setProperty('--ny-h',bannerEl.offsetHeight+'px');};
+    var bH=bannerEl.offsetHeight;
+    var setNyH=function(){
+      bH=bannerEl.offsetHeight;
+      document.documentElement.style.setProperty('--ny-h',bH+'px');
+    };
     setNyH();
     window.addEventListener('resize',setNyH);
+    window.addEventListener('scroll',function(){
+      if(window.scrollY>=bH){
+        document.documentElement.style.setProperty('--ny-h','0px');
+      }else{
+        document.documentElement.style.setProperty('--ny-h',(bH-window.scrollY)+'px');
+      }
+    },{passive:true});
   }
   // Одод (илүү олон)
   var starsEl=document.getElementById('nyStars');
