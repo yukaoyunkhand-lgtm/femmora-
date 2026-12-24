@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261224a">
+<link rel="stylesheet" href="css/style.css?v=20261224b">
 
 <script type="application/ld+json">
 {
@@ -126,11 +126,19 @@
 <div class="ny-banner" id="nyBanner">
   <div class="ny-stars" id="nyStars"></div>
   <div class="ny-content">
-    <span class="ny-emoji">🎄</span>
-    <span class="ny-text t" data-mn="Шинэ жилийн мэнд хүргэе" data-ko="새해 복 많이 받으세요" data-en="Happy New Year" data-ja="明けましておめでとうございます" data-ru="С Новым Годом" data-kk="Жаңа жылыңызбен">Шинэ жилийн мэнд хүргэе</span>
-    <span class="ny-emoji">🎄</span>
-    <br>
+    <div class="ny-row1">
+      <span class="ny-emoji">🎄</span>
+      <span class="ny-text t" data-mn="Шинэ жилийн мэнд хүргэе" data-ko="새해 복 많이 받으세요" data-en="Happy New Year" data-ja="明けましておめでとうございます" data-ru="С Новым Годом" data-kk="Жаңа жылыңызбен">Шинэ жилийн мэнд хүргэе</span>
+      <span class="ny-emoji">🎄</span>
+    </div>
     <span class="ny-year">✦ 2027 ✦</span>
+    <div class="ny-sale-info" id="nySaleInfo" style="display:none">
+      <span class="ny-sale-pct">30% OFF</span>
+      <span class="ny-sale-sep">·</span>
+      <span class="ny-sale-price">48,000₮</span>
+      <span class="ny-sale-sep">·</span>
+      <div class="ny-countdown" id="nyCountdown"></div>
+    </div>
     <div class="ny-sub t" data-mn="Гоо сайхан — Шинэ эхлэл — Femmora Beauty" data-ko="아름다움 — 새로운 시작 — Femmora Beauty" data-en="Beauty — New Beginnings — Femmora Beauty" data-ja="美しさ — 新たな始まり — Femmora Beauty" data-ru="Красота — Новое начало — Femmora Beauty" data-kk="Сұлулық — Жаңа бастау — Femmora Beauty">Гоо сайхан — Шинэ эхлэл — Femmora Beauty</div>
   </div>
 </div>
@@ -1027,7 +1035,7 @@ nav{position:relative}
 .success-title{font-size:16px;font-weight:500;color:#2a2420;letter-spacing:.3px}
 </style>
 
-<script src="js/main.js?v=20261224a"></script>
+<script src="js/main.js?v=20261224b"></script>
 
 <!-- Firebase Auth + Analytics -->
 <script type="module">

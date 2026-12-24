@@ -61,7 +61,7 @@ function initSale(){
   if(!_saleActive){document.body.classList.remove('sale-on');return;}
   document.body.classList.add('sale-on');
   var banner=document.getElementById('saleBanner');
-  if(banner)banner.style.display='flex';
+  if(banner&&!document.body.classList.contains('ny-on'))banner.style.display='flex';
   var priceEl=document.getElementById('priceDisplay');
   var salePrice=getUnitPrice();
   if(priceEl)priceEl.textContent=salePrice.toLocaleString()+'₮';
@@ -71,10 +71,14 @@ function initSale(){
   if(badge){badge.style.display='inline-block';badge.textContent='-'+SALE_PCT+'%';}
   var nyLabel=document.getElementById('nySaleLabel');
   if(nyLabel)nyLabel.style.display='block';
+  var nySaleInfo=document.getElementById('nySaleInfo');
+  if(nySaleInfo)nySaleInfo.style.display='flex';
   var saleRow=document.getElementById('modalSaleRow');
   if(saleRow)saleRow.style.display='flex';
   updateSaleCountdown();
+  updateNyCountdown();
   setInterval(updateSaleCountdown,1000);
+  setInterval(updateNyCountdown,1000);
   showSplash();
 }
 
@@ -109,6 +113,23 @@ function updateSaleCountdown(){
     '<span class="cd-block">'+('0'+h).slice(-2)+'</span><span class="cd-sep">:</span>'+
     '<span class="cd-block">'+('0'+m).slice(-2)+'</span><span class="cd-sep">:</span>'+
     '<span class="cd-block">'+('0'+s).slice(-2)+'</span>';
+}
+
+function updateNyCountdown(){
+  var now=new Date();
+  var diff=SALE_END-now;
+  if(diff<=0)return;
+  var d=Math.floor(diff/86400000);
+  var h=Math.floor((diff%86400000)/3600000);
+  var m=Math.floor((diff%3600000)/60000);
+  var s=Math.floor((diff%60000)/1000);
+  var el=document.getElementById('nyCountdown');
+  if(!el)return;
+  el.innerHTML=
+    '<span class="cd-num">'+d+'</span><span class="cd-label">өдөр</span><span class="cd-sep">:</span>'+
+    '<span class="cd-num">'+('0'+h).slice(-2)+'</span><span class="cd-sep">:</span>'+
+    '<span class="cd-num">'+('0'+m).slice(-2)+'</span><span class="cd-sep">:</span>'+
+    '<span class="cd-num">'+('0'+s).slice(-2)+'</span>';
 }
 
 // ---- Modal үнэ ----
