@@ -41,10 +41,10 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 // ---- Хямдрал тохиргоо ----
-var SALE_START=new Date('2026-08-01T00:00:00+08:00');
-var SALE_END=new Date('2026-09-01T00:00:00+08:00');
-var SALE_PCT=15;
-var BASE_PRICE=61900, DELIVERY_FEE=7000;
+var SALE_START=new Date('2026-12-25T00:00:00+08:00');
+var SALE_END=new Date('2027-01-01T00:00:00+08:00');
+var SALE_PCT=30;
+var BASE_PRICE=68900, DELIVERY_FEE=7000;
 var _saleActive=false;
 
 function isSaleActive(){
@@ -53,7 +53,7 @@ function isSaleActive(){
 }
 
 function getUnitPrice(){
-  return _saleActive?Math.round(BASE_PRICE*(1-SALE_PCT/100)):BASE_PRICE;
+  return _saleActive?48000:BASE_PRICE;
 }
 
 function initSale(){
@@ -66,9 +66,11 @@ function initSale(){
   var salePrice=getUnitPrice();
   if(priceEl)priceEl.textContent=salePrice.toLocaleString()+'₮';
   var oldEl=document.getElementById('priceOld');
-  if(oldEl){oldEl.style.display='block';oldEl.textContent=(BASE_PRICE+DELIVERY_FEE).toLocaleString()+'₮';}
+  if(oldEl){oldEl.style.display='block';oldEl.textContent=BASE_PRICE.toLocaleString()+'₮';}
   var badge=document.getElementById('saleBadge');
-  if(badge)badge.style.display='inline-block';
+  if(badge){badge.style.display='inline-block';badge.textContent='-'+SALE_PCT+'%';}
+  var nyLabel=document.getElementById('nySaleLabel');
+  if(nyLabel)nyLabel.style.display='block';
   var saleRow=document.getElementById('modalSaleRow');
   if(saleRow)saleRow.style.display='flex';
   updateSaleCountdown();
@@ -114,8 +116,9 @@ function updateModalPrice(){
   var price=getUnitPrice();
   var qty=Math.max(1,Number(document.getElementById('o_qty').value)||1);
   var productTotal=BASE_PRICE*qty;
-  var discountTotal=Math.round(BASE_PRICE*qty*SALE_PCT/100);
-  var grandTotal=(_saleActive?productTotal-discountTotal:productTotal)+DELIVERY_FEE;
+  var saleUnitPrice=getUnitPrice();
+  var discountTotal=_saleActive?(BASE_PRICE-saleUnitPrice)*qty:0;
+  var grandTotal=(_saleActive?saleUnitPrice*qty:productTotal)+DELIVERY_FEE;
   var qtyEl=document.getElementById('modalQtyLabel');
   if(qtyEl) qtyEl.textContent=qty>1?'(×'+qty+')':'';
   var ppEl=document.getElementById('modalProductPrice');

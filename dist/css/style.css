@@ -33,6 +33,8 @@
 .ny-text{font-size:12px;letter-spacing:4px;text-transform:uppercase;font-weight:300;text-shadow:0 1px 8px rgba(0,0,0,.3)}
 .ny-year{display:inline-block;font-weight:700;color:#e8c170;letter-spacing:5px;font-size:16px;margin:.15rem 0;text-shadow:0 0 20px rgba(232,193,112,.5),0 2px 4px rgba(0,0,0,.3);background:linear-gradient(180deg,#f5d78e 0%,#e8c170 40%,#c9a44e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .ny-sub{font-size:8px;letter-spacing:2px;color:rgba(240,230,211,.7);margin-top:.15rem;font-weight:300}
+.ny-sale-label{font-size:11px;letter-spacing:2px;color:#e8c170;font-weight:600;margin-bottom:.5rem;text-transform:uppercase;animation:nySalePulse 2s ease-in-out infinite}
+@keyframes nySalePulse{0%,100%{opacity:1}50%{opacity:.7}}
 /* ---- Шинэ жилийн хүрээ ---- */
 .ny-on .hero{position:relative}
 .ny-garland{display:none}
