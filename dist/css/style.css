@@ -54,12 +54,12 @@ body{font-family:'Montserrat',sans-serif;background:var(--sp);color:var(--dk);ov
 .sale-on .lb-bar{top:32px}
 .sale-on nav{top:62px}
 .sale-on .hero{padding-top:120px}
-.ny-on .lb-bar{top:var(--ny-h,80px);padding:.2rem 2.5rem;border-bottom:none}
-.ny-on nav{top:calc(var(--ny-h,80px) + 18px)}
-.ny-on .hero{padding-top:calc(var(--ny-h,80px) + 72px)}
-.ny-on.sale-on .lb-bar{top:var(--ny-h,80px);padding:.2rem 2.5rem;border-bottom:none}
-.ny-on.sale-on nav{top:calc(var(--ny-h,80px) + 18px)}
-.ny-on.sale-on .hero{padding-top:calc(var(--ny-h,80px) + 72px)}
+.ny-on .lb-bar{top:var(--ny-h,80px);padding:.1rem 2.5rem;border-bottom:none}
+.ny-on nav{top:calc(var(--ny-h,80px) + 14px);padding:.6rem 2rem}
+.ny-on .hero{padding-top:calc(var(--ny-h,80px) + 56px)}
+.ny-on.sale-on .lb-bar{top:var(--ny-h,80px);padding:.1rem 2.5rem;border-bottom:none}
+.ny-on.sale-on nav{top:calc(var(--ny-h,80px) + 14px);padding:.6rem 2rem}
+.ny-on.sale-on .hero{padding-top:calc(var(--ny-h,80px) + 56px)}
 .lb{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:.5px solid var(--sv);background:transparent;cursor:pointer;color:var(--md);font-family:'Montserrat',sans-serif;font-weight:400;transition:all .2s}
 .lb.active{background:var(--dk);color:var(--sp);border-color:var(--dk)}
 .lb:first-child{border-right:none}
